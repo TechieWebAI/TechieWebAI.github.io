@@ -1,367 +1,926 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Software Development Portfolio</title>
-    <style>
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Software development portfolio featuring web applications, REST APIs, database workflows, and applied machine learning projects.">
+  <title>Software Development Portfolio</title>
+
+  <style>
+    :root {
+      --background: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #edf3fa;
+      --text: #142238;
+      --muted: #617086;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --border: #dfe6ef;
+      --navy: #10213b;
+      --radius: 16px;
+      --shadow: 0 12px 35px rgba(20, 34, 56, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1200px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      list-style: none;
+    }
+
+    nav a {
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 70px 0 55px;
+      background:
+        radial-gradient(circle at 85% 15%, #dceaff 0, transparent 32%),
+        var(--background);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 19px 0 20px;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      color: var(--navy);
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .hero-copy strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .button-outline:hover {
+      background: var(--surface-soft);
+      color: var(--navy);
+    }
+
+    .hero-panel {
+      background: var(--navy);
+      color: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-label {
+      color: #9eb9e5;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-panel h2 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin: 13px 0 22px;
+    }
+
+    .panel-item {
+      padding: 15px 0;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .panel-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .panel-item span {
+      display: block;
+      margin-top: 3px;
+      color: #bdcbe0;
+      font-size: 12px;
+    }
+
+    /* Shared sections */
+
+    section {
+      padding: 52px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin-top: 7px;
+      font-size: clamp(27px, 3vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .section-description {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* About */
+
+    .about-box {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 55px;
+      align-items: start;
+      padding: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .about-label {
+      color: var(--accent);
+      font-weight: 750;
+      font-size: 13px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 13px;
+    }
+
+    .about-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills */
+
+    .skills-section {
+      background: #edf2f8;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .skill-card {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 14px;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border: 1px solid #dce6f4;
+      border-radius: 7px;
+      background: #f3f7fc;
+      color: #435875;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 21px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-number {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .project-card h3 {
+      margin: 12px 0 10px;
+      color: var(--navy);
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .project-card p {
+      flex: 1;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .project-card .tags {
+      margin-top: 18px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .project-link:hover {
+      color: var(--accent-dark);
+      text-decoration: underline;
+    }
+
+    /* Development approach */
+
+    .approach-section {
+      background: #edf2f8;
+    }
+
+    .approach-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .approach-step {
+      position: relative;
+      padding: 23px 20px;
+      border-right: 1px solid var(--border);
+    }
+
+    .approach-step:last-child {
+      border-right: none;
+    }
+
+    .step-number {
+      display: inline-flex;
+      width: 31px;
+      height: 31px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: #eaf1ff;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .approach-step h3 {
+      margin: 12px 0 7px;
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .approach-step p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    /* Opportunities */
+
+    .opportunities {
+      padding: 0 0 55px;
+    }
+
+    .opportunity-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+      padding: 32px;
+      background: var(--navy);
+      border-radius: 18px;
+      color: white;
+    }
+
+    .opportunity-box .section-kicker {
+      color: #9eb9e5;
+    }
+
+    .opportunity-box .section-title {
+      color: white;
+    }
+
+    .opportunity-box p {
+      max-width: 690px;
+      margin-top: 12px;
+      color: #c3d0e2;
+      font-size: 14px;
+    }
+
+    .opportunity-box .button {
+      flex-shrink: 0;
+      background: white;
+      color: var(--navy);
+    }
+
+    .opportunity-box .button:hover {
+      background: #eaf1ff;
+    }
+
+    footer {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* Tablet */
+
+    @media (max-width: 1050px) {
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      body {
-        font-family: Arial, sans-serif;
-        background: #0b1020;
-        color: #edf2ff;
-        line-height: 1.7;
+
+      .hero-grid {
+        gap: 35px;
       }
-      .container {
-        width: 90%;
-        max-width: 1050px;
-        margin: auto;
-      }
-      header {
-        padding: 22px 0;
-        border-bottom: 1px solid #26324d;
-      }
+    }
+
+    /* Mobile and tablet */
+
+    @media (max-width: 760px) {
       nav {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 15px;
+        padding: 15px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
       }
+
+      nav ul {
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
       nav a {
-        color: #62e6c5;
-        text-decoration: none;
-        margin-right: 15px;
+        font-size: 12px;
       }
-      .logo {
-        color: #edf2ff;
-        font-weight: bold;
-      }
+
       .hero {
-        padding: 75px 0;
+        padding: 50px 0 40px;
       }
-      .hero h1 {
-        font-size: 42px;
-        line-height: 1.2;
-        margin: 15px 0;
+
+      .hero-grid,
+      .about-box {
+        grid-template-columns: 1fr;
       }
-      .hero h1 span {
-        color: #7c9cff;
+
+      .hero-grid {
+        gap: 25px;
       }
-      p {
-        color: #aab5d0;
-        margin: 12px 0;
+
+      .hero-panel {
+        max-width: 520px;
       }
+
       section {
-        padding: 45px 0;
+        padding: 42px 0;
       }
-      h2 {
+
+      .about-box {
+        gap: 15px;
+        padding: 23px;
+      }
+
+      .approach-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .approach-step:nth-child(2) {
+        border-right: none;
+      }
+
+      .approach-step:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .opportunity-box {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 27px;
+      }
+    }
+
+    /* Small mobile */
+
+    @media (max-width: 520px) {
+      .container {
+        width: 91%;
+      }
+
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-track {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-step {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .approach-step:last-child {
+        border-bottom: none;
+      }
+
+      .approach-step:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+
+      h1 {
+        font-size: 39px;
+      }
+
+      .hero-copy {
+        font-size: 15px;
+      }
+
+      .section-title {
         font-size: 28px;
-        margin-bottom: 15px;
       }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 20px;
-      }
-      .card {
-        background: #121a2e;
-        padding: 22px;
-        border: 1px solid #26324d;
-        border-radius: 12px;
-      }
-      .card h3 {
-        margin-bottom: 10px;
-      }
-      .tags {
-        margin-top: 15px;
-      }
-      .tag {
-        display: inline-block;
-        background: #202c49;
-        padding: 5px 10px;
-        border-radius: 20px;
-        margin: 4px;
-        font-size: 13px;
-      }
-      .skills {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-      .skill {
-        background: #121a2e;
-        padding: 10px 14px;
-        border: 1px solid #26324d;
-        border-radius: 8px;
-      }
-      .btn {
-        display: inline-block;
-        background: #7c9cff;
-        color: #081020;
-        padding: 12px 20px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: bold;
-        margin: 12px 10px 0 0;
-      }
-      a {
-        color: #62e6c5;
-      }
-      footer {
-        padding: 30px 0;
-        border-top: 1px solid #26324d;
-        color: #aab5d0;
-      }
-      @media (max-width: 600px) {
-        .hero h1 {
-          font-size: 32px;
-        }
-        nav {
-          flex-direction: column;
-        }
-      }
-    </style>
-  </head>
 
-  <body>
-    <header>
+      .opportunity-box {
+        padding: 23px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="#home">SOFTWARE DEVELOPMENT</a>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#opportunities">Opportunities</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div>
+          <p class="eyebrow">Software Development · Project Portfolio</p>
+
+          <h1>Building practical software through thoughtful engineering.</h1>
+
+          <p class="hero-copy">
+            I work on applications that bring together
+            <strong>user workflows, backend logic, APIs, and data.</strong>
+            My project work focuses on turning requirements into working
+            features and understanding the decisions behind their implementation.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button" href="#projects">Explore Projects</a>
+            <a class="button button-outline"
+               href="https://github.com/TechieWebAI"
+               target="_blank" rel="noopener noreferrer">
+              GitHub Profile
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <p class="panel-label">Areas of project work</p>
+          <h2>From application logic to usable functionality.</h2>
+
+          <div class="panel-item">
+            <strong>Web Applications</strong>
+            <span>Interfaces, workflows, and application features</span>
+          </div>
+
+          <div class="panel-item">
+            <strong>Backend & APIs</strong>
+            <span>Business logic, endpoints, and data handling</span>
+          </div>
+
+          <div class="panel-item">
+            <strong>Applied Machine Learning</strong>
+            <span>Data preparation, model evaluation, and prediction</span>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <section id="about">
       <div class="container">
-        <nav>
-          <a class="logo" href="#home">SOFTWARE DEVELOPMENT PORTFOLIO</a>
+        <div class="section-heading">
+          <p class="section-kicker">Background</p>
+          <h2 class="section-title">About</h2>
+        </div>
+
+        <div class="about-box">
           <div>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#approach">Approach</a>
-            <a href="#contact">Open to Opportunities</a>
+            <p class="about-label">How I approach software</p>
           </div>
-        </nav>
+
+          <div class="about-content">
+            <p>
+              I approach software development by first understanding the
+              problem and the expected behaviour of a solution. I then break
+              requirements into features and consider how the interface,
+              application logic, and data should work together.
+            </p>
+            <p>
+              My projects give me practical exposure to Flask applications,
+              REST APIs, database workflows, and machine learning.
+              I focus on implementation, debugging, testing, and understanding
+              why a particular solution works.
+            </p>
+          </div>
+        </div>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section class="hero container" id="home">
-        <p>SOFTWARE DEVELOPMENT · PROJECT PORTFOLIO</p>
-        <h1>
-          Turning ideas and requirements<br />into
-          <span>practical software.</span>
-        </h1>
-        <p>
-          I enjoy understanding how a system should work, breaking requirements
-          into clear features, and building applications that connect user
-          experiences, backend logic, and data.
-        </p>
-        <p>
-          My project work reflects practical experience with Python, APIs,
-          databases, and web technologies, supported by a mindset of learning,
-          testing, debugging, and continuous improvement.
-        </p>
-        <a class="btn" href="#projects">Explore Projects</a>
-        <a class="btn" href="https://github.com/TechieWebAI">GitHub Profile</a>
-      </section>
-
-      <section id="about">
-        <div class="container">
-          <h2>About</h2>
-          <p>
-            I approach software development by first understanding the problem
-            and expected behavior, then breaking the solution into manageable
-            features.
-          </p>
-          <p>
-            I enjoy developing application logic, connecting APIs with databases
-            and interfaces, and improving functionality through debugging and
-            feedback.
-          </p>
-          <p>
-            My focus is on practical implementation, clear problem-solving,
-            understanding how systems work, and continuously strengthening my
-            development skills.
-          </p>
-        </div>
-      </section>
-
-      <section id="skills">
-        <div class="container">
-          <h2>Technical Skills</h2>
-          <p>
-            Technologies and fundamentals practiced through development and
-            project work.
-          </p>
-          <div class="skills">
-            <span class="skill">Python</span>
-            <span class="skill">Flask</span>
-            <span class="skill">REST APIs</span>
-            <span class="skill">SQL</span>
-            <span class="skill">SQLite</span>
-            <span class="skill">MySQL</span>
-            <span class="skill">HTML5</span>
-            <span class="skill">CSS3</span>
-            <span class="skill">JavaScript</span>
-            <span class="skill">React Fundamentals</span>
-            <span class="skill">Git & GitHub</span>
-            <span class="skill">Object-Oriented Programming</span>
-            <span class="skill">DBMS</span>
-            <span class="skill">DSA Fundamentals</span>
-            <span class="skill">Debugging & Testing</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects">
-        <div class="container">
-          <h2>Selected Project Work</h2>
-          <p>
-            Practical implementation, application workflows, and technical
-            learning.
-          </p>
-
-          <div class="grid">
-            <div class="card">
-              <h3>Event Management System</h3>
-              <p>
-                A web application with user and admin workflows for discovering
-                events and managing event records. Includes database-backed
-                features, CRUD operations, and frontend/backend integration.
-              </p>
-              <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">Flask</span>
-                <span class="tag">SQLite</span>
-                <span class="tag">HTML/CSS/JS</span>
-              </div>
-              <a
-                href="https://github.com/TechieWebAI/EventFlow-Event_Management_System"
-                >View Code on GitHub →</a
-              >
-            </div>
-
-            <div class="card">
-              <h3>Ticket Booking REST API</h3>
-              <p>
-                An API project exploring seat availability, booking states, and
-                temporary seat holds. Focused on endpoint design, database
-                updates, and booking workflow edge cases.
-              </p>
-              <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">Flask</span>
-                <span class="tag">REST API</span>
-                <span class="tag">SQLite</span>
-              </div>
-              <a href="https://github.com/TechieWebAI/ticket-booking-system"
-                >View Code on GitHub →</a
-              >
-            </div>
-
-            <div class="card">
-              <h3>Medical Diagnosis ML Project</h3>
-              <p>
-                An applied machine-learning project using Python to explore data
-                preparation, model training, evaluation, and prediction through
-                an interactive application.
-              </p>
-              <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">Scikit-learn</span>
-                <span class="tag">Streamlit</span>
-                <span class="tag">Machine Learning</span>
-              </div>
-              <a href="https://github.com/TechieWebAI/HealthPredict-AI"
-                >View Code on GitHub →</a
-              >
-            </div>
-
-            <div class="card">
-              <h3>Incident Investigation Research</h3>
-              <p>
-                An independent research repository exploring how logs, metrics,
-                traces, and technical evidence can support software incident
-                investigation and root-cause reasoning.
-              </p>
-              <div class="tags">
-                <span class="tag">Research</span>
-                <span class="tag">Observability</span>
-                <span class="tag">Root Cause Analysis</span>
-              </div>
-              <a
-                href="https://github.com/TechieWebAI/incident-investigation-research"
-                >View Research →</a
-              >
-            </div>
-          </div>
-
-          <p style="margin-top: 20px">
-            Projects represent academic, personal, and research work.
-            Implementation details, design decisions, and limitations can be
-            discussed in depth.
-          </p>
-        </div>
-      </section>
-
-      <section id="approach">
-        <div class="container">
-          <h2>Development Approach</h2>
-          <p>
-            A practical process for understanding, building, and improving
-            software.
-          </p>
-
-          <div class="grid">
-            <div class="card">
-              <h3>Understand</h3>
-              <p>
-                Clarify the problem, requirements, expected behavior, and edge
-                cases.
-              </p>
-            </div>
-
-            <div class="card">
-              <h3>Design</h3>
-              <p>
-                Break the problem into features, workflows, APIs, and data
-                structures.
-              </p>
-            </div>
-
-            <div class="card">
-              <h3>Build</h3>
-              <p>
-                Implement application logic, interfaces, and database
-                interactions.
-              </p>
-            </div>
-
-            <div class="card">
-              <h3>Test & Improve</h3>
-              <p>Check functionality, debug issues, and refine the solution.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact">
-        <div class="container">
-          <h2>Open to Opportunities</h2>
-          <p>
-            Interested in discussing software projects, development ideas,
-            technical implementation, or potential collaboration?
-          </p>
-          <a class="btn" href="https://github.com/TechieWebAI"
-            >GitHub Profile</a
-          >
-        </div>
-      </section>
-    </main>
-
-    <footer>
+    <section class="skills-section" id="skills">
       <div class="container">
-        Software Development Portfolio · Projects · Skills · Problem Solving
+        <div class="section-heading">
+          <p class="section-kicker">Technical foundation</p>
+          <h2 class="section-title">Skills & Technologies</h2>
+          <p class="section-description">
+            Tools and concepts used across project development and technical practice.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+
+          <div class="skill-card">
+            <h3>Programming</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">C</span>
+              <span class="tag">Java</span>
+              <span class="tag">OOP</span>
+              <span class="tag">DSA Fundamentals</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Web Development</h3>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">React Fundamentals</span>
+              <span class="tag">Flask</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Backend & Data</h3>
+            <div class="tags">
+              <span class="tag">REST APIs</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">DBMS</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Tools & Practices</h3>
+            <div class="tags">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">Debugging</span>
+              <span class="tag">Testing</span>
+              <span class="tag">SDLC Fundamentals</span>
+            </div>
+          </div>
+
+        </div>
       </div>
-    </footer>
-  </body>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Selected work</p>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-description">
+            Applications and technical work exploring different parts
+            of software development.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <span class="project-number">PROJECT 01</span>
+            <h3>Event Management System</h3>
+            <p>
+              A Flask web application with separate user and admin workflows.
+              Users can explore event information, while administrators manage
+              event records through create, edit, and delete operations.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">HTML & CSS</span>
+              <span class="tag">Database</span>
+            </div>
+            <a class="project-link" href="https://github.com/TechieWebAI/EventFlow-Event_Management_System"
+               target="_blank" rel="noopener noreferrer">View project on GitHub →</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">PROJECT 02</span>
+            <h3>Ticket Booking REST API</h3>
+            <p>
+              An API project exploring ticket booking workflows, database
+              operations, and a temporary seat-hold concept with
+              time-based expiry.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Flask</span>
+              <span class="tag">REST API</span>
+              <span class="tag">SQLite</span>
+            </div>
+            <a class="project-link" href="https://github.com/TechieWebAI/ticket-booking-system"
+               target="_blank" rel="noopener noreferrer">View project on GitHub →</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">PROJECT 03</span>
+            <h3>Medical Diagnosis ML Project</h3>
+            <p>
+              An applied machine learning project using data preparation,
+              model training, evaluation, and prediction through an
+              interactive application.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">ML</span>
+            </div>
+            <a class="project-link" href="https://github.com/TechieWebAI/HealthPredict-AI"
+               target="_blank" rel="noopener noreferrer">View project on GitHub →</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">RESEARCH</span>
+            <h3>Incident Investigation Research</h3>
+            <p>
+              An independent research repository exploring incident
+              investigation concepts, including logs, metrics, traces,
+              and root cause analysis.
+            </p>
+            <div class="tags">
+              <span class="tag">Research</span>
+              <span class="tag">Logs</span>
+              <span class="tag">Metrics</span>
+              <span class="tag">Root Cause Analysis</span>
+            </div>
+            <a class="project-link"
+               href="https://github.com/TechieWebAI/incident-investigation-research"
+               target="_blank" rel="noopener noreferrer">View research repository →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="approach-section" id="approach">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Engineering process</p>
+          <h2 class="section-title">Development Approach</h2>
+          <p class="section-description">
+            A clear sequence for moving from a requirement to a working feature.
+          </p>
+        </div>
+
+        <div class="approach-track">
+
+          <div class="approach-step">
+            <span class="step-number">01</span>
+            <h3>Understand</h3>
+            <p>Clarify the problem, requirements, expected behaviour, and user needs.</p>
+          </div>
+
+          <div class="approach-step">
+            <span class="step-number">02</span>
+            <h3>Design</h3>
+            <p>Break the solution into features, workflows, APIs, and data structures.</p>
+          </div>
+
+          <div class="approach-step">
+            <span class="step-number">03</span>
+            <h3>Implement</h3>
+            <p>Build application logic, interfaces, and database interactions.</p>
+          </div>
+
+          <div class="approach-step">
+            <span class="step-number">04</span>
+            <h3>Test & Improve</h3>
+            <p>Check functionality, debug issues, and refine the implementation.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="opportunities" id="opportunities">
+      <div class="container">
+        <div class="opportunity-box">
+          <div>
+            <p class="section-kicker">Connect</p>
+            <h2 class="section-title">Open to Opportunities</h2>
+            <p>
+              Interested in discussing software project development ideas,
+              technical implementation, or potential collaboration.
+            </p>
+          </div>
+
+          <a class="button"
+             href="https://github.com/TechieWebAI"
+             target="_blank" rel="noopener noreferrer">
+            Explore GitHub Profile →
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      Software Development Portfolio · Built with HTML5 and CSS3
+    </div>
+  </footer>
+
+</body>
 </html>

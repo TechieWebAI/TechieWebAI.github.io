@@ -67,7 +67,8 @@ An independent research repository exploring logs, metrics, traces, technical ev
 [
 Portfolio: 
 ](https://techiewebai.github.io/)
-GitHub Profile: https://github.com/TechieWebAI
+
+GitHub Profile: ](https://github.com/TechieWebAI/)
 
 ---
 

@@ -64,9 +64,9 @@ An independent research repository exploring logs, metrics, traces, technical ev
 - No external libraries or build dependencies
 
 ## View the Portfolio
-
-Open `index.html` in a web browser or visit the deployed GitHub Pages website.
-
+[
+Portfolio: 
+](https://techiewebai.github.io/)
 GitHub Profile: https://github.com/TechieWebAI
 
 ---
